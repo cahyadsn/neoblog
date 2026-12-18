@@ -71,5 +71,6 @@ require_once __DIR__ . '/AuthTest.php';
 require_once __DIR__ . '/AdminPostTest.php';
 require_once __DIR__ . '/AdminCommentTest.php';
 require_once __DIR__ . '/SearchTest.php';
+require_once __DIR__ . '/ImageOptimizerTest.php';
 
 $runner->summary();

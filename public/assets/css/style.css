@@ -1188,3 +1188,126 @@ textarea.form-control {
     align-items: center;
     justify-content: space-between;
 }
+
+
+/* ========================================================
+   Media Library & Image Optimizer UI
+   ======================================================== */
+
+.media-dropzone {
+    border: 2px dashed var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    margin-bottom: var(--spacing-lg);
+}
+
+.media-dropzone:hover,
+.media-dropzone.is-dragover {
+    border-color: var(--brand-primary);
+    background: var(--status-info-bg);
+}
+
+.media-dropzone-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.media-upload-progress {
+    margin-bottom: var(--spacing-lg);
+}
+
+.media-progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.media-progress-bar-fill {
+    height: 100%;
+    background: var(--brand-primary);
+    transition: width 0.2s ease;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.media-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.media-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+}
+
+.media-card-thumb {
+    aspect-ratio: 16 / 10;
+    background: var(--bg-primary);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-card-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.media-card-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.media-card-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: 6px;
+}
+
+.media-card-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.media-card-actions .btn {
+    flex: 1;
+    font-size: 0.78rem;
+    padding: 5px 8px;
+}

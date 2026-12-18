@@ -11,6 +11,7 @@ require_once __DIR__ . '/../src/Controllers/AuthController.php';
 require_once __DIR__ . '/../src/Controllers/AdminController.php';
 require_once __DIR__ . '/../src/Controllers/AdminPostController.php';
 require_once __DIR__ . '/../src/Controllers/AdminCommentController.php';
+require_once __DIR__ . '/../src/Controllers/AdminMediaController.php';
 
 // Inisialisasi router
 $router = new Router();
@@ -50,6 +51,11 @@ $router->post('/admin/comments/{id}/approve', [AdminCommentController::class, 'a
 $router->post('/admin/comments/{id}/hide', [AdminCommentController::class, 'hide']);
 $router->post('/admin/comments/{id}/reply', [AdminCommentController::class, 'reply']);
 $router->post('/admin/comments/{id}/delete', [AdminCommentController::class, 'delete']);
+
+// Rute Media Library Admin
+$router->get('/admin/media', [AdminMediaController::class, 'index']);
+$router->post('/admin/media/upload', [AdminMediaController::class, 'upload']);
+$router->post('/admin/media/{id}/delete', [AdminMediaController::class, 'delete']);
 
 // Dispatch request saat ini
 $requestUri = $_SERVER['REQUEST_URI'] ?? '/';

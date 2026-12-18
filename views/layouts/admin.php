@@ -18,6 +18,7 @@
                 <a href="/admin" class="admin-nav-link <?= ($activeNav ?? '') === 'dashboard' ? 'is-active' : '' ?>">Dashboard</a>
                 <a href="/admin/posts" class="admin-nav-link <?= ($activeNav ?? '') === 'posts' ? 'is-active' : '' ?>">Artikel</a>
                 <a href="/admin/comments" class="admin-nav-link <?= ($activeNav ?? '') === 'comments' ? 'is-active' : '' ?>">Komentar</a>
+                <a href="/admin/media" class="admin-nav-link <?= ($activeNav ?? '') === 'media' ? 'is-active' : '' ?>">Media</a>
                 <a href="/" class="admin-nav-link">Lihat Blog</a>
             </nav>
 

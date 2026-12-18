@@ -1,0 +1,6 @@
+# Mencegah eksekusi skrip PHP atau skrip berbahaya di direktori uploads
+<FilesMatch "\.(php|php5|phtml|pl|py|jsp|asp|htm|shtml|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
+php_flag engine off
