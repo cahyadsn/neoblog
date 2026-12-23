@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../Utils/Auth.php';
 require_once __DIR__ . '/../Utils/CSRF.php';
 require_once __DIR__ . '/../Utils/Response.php';
+require_once __DIR__ . '/../Utils/Cache.php';
 require_once __DIR__ . '/../Utils/Sanitizer.php';
 require_once __DIR__ . '/../Models/Comment.php';
 
@@ -89,6 +90,7 @@ class AdminCommentController {
                 return;
             }
             Comment::setApproval($commentId, 1);
+            Cache::invalidatePost((string)($existing['post_slug'] ?? ''));
             if ($isJson) {
                 $counts = Comment::countByApprovalStatus();
             }
@@ -148,6 +150,7 @@ class AdminCommentController {
                 return;
             }
             Comment::setApproval($commentId, 0);
+            Cache::invalidatePost((string)($existing['post_slug'] ?? ''));
             if ($isJson) {
                 $counts = Comment::countByApprovalStatus();
             }

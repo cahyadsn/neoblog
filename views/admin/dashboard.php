@@ -9,6 +9,10 @@
     <div class="admin-quick-links">
         <a href="/admin/posts" class="btn btn-primary">Kelola Artikel</a>
         <a href="/admin/comments" class="btn btn-secondary">Moderasi Komentar</a>
+        <form method="POST" action="/admin/cache/purge" style="display:inline;">
+            <?= CSRF::field() ?>
+            <button type="submit" class="btn btn-secondary">Purge Entire Cache</button>
+        </form>
     </div>
 </section>
 

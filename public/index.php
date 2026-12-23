@@ -23,6 +23,7 @@ $router->get('/api/search', [PostController::class, 'apiSearch']);
 
 // Rute API Komentar Publik
 $router->post('/api/comments', [CommentController::class, 'store']);
+$router->get('/api/csrf-token', [PostController::class, 'apiCsrfToken']);
 
 // Rute Autentikasi CMS Admin
 $router->get('/admin/login', [AuthController::class, 'showLogin']);
@@ -34,6 +35,7 @@ $router->post('/logout', [AuthController::class, 'logout']);
 
 // Rute Dashboard CMS Admin
 $router->get('/admin', [AdminController::class, 'dashboard']);
+$router->post('/admin/cache/purge', [AdminController::class, 'purgeCache']);
 
 // Rute Pengelolaan Artikel & Draf Admin
 $router->get('/admin/posts', [AdminPostController::class, 'index']);

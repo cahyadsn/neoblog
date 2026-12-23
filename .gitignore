@@ -17,3 +17,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Cache files
+storage/cache/pages/*.html

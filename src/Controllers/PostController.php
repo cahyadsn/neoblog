@@ -4,12 +4,21 @@ require_once __DIR__ . '/../Models/Comment.php';
 require_once __DIR__ . '/../Utils/Sanitizer.php';
 require_once __DIR__ . '/../Utils/CSRF.php';
 require_once __DIR__ . '/../Utils/Response.php';
+require_once __DIR__ . '/../Utils/Cache.php';
 
 /**
  * PostController untuk menampilkan daftar artikel dan halaman baca
  */
 class PostController {
     public function index(): void {
+        if (Cache::isCacheableRequest('GET', '/') && Cache::serveIfCached('/')) {
+            return;
+        }
+
+        if (!headers_sent()) {
+            header('X-NeoBlog-Cache: MISS');
+        }
+
         $dbError = null;
         try {
             $posts = Post::getAllPublished();
@@ -18,15 +27,35 @@ class PostController {
             $dbError = $e->getMessage();
         }
 
+        $shouldCache = $dbError === null && Cache::isCacheableRequest('GET', '/');
+        if ($shouldCache) {
+            ob_start();
+        }
+
         Response::render('posts/index', [
             'posts'     => $posts,
             'dbError'   => $dbError,
             'pageTitle' => 'Beranda - NeoBlog',
         ], 'layouts/main');
+
+        if ($shouldCache) {
+            $html = (string)ob_get_clean();
+            Cache::saveCache('/', $html);
+            echo $html;
+        }
     }
 
     public function detail(string $slug): void {
         $slug = Sanitizer::clean($slug);
+        $cacheKey = '/post/' . $slug;
+
+        if (Cache::isCacheableRequest('GET', $cacheKey) && Cache::serveIfCached($cacheKey)) {
+            return;
+        }
+
+        if (!headers_sent()) {
+            header('X-NeoBlog-Cache: MISS');
+        }
         
         try {
             $post = Post::findBySlug($slug);
@@ -42,11 +71,33 @@ class PostController {
             return;
         }
 
+        $shouldCache = Cache::isCacheableRequest('GET', $cacheKey);
+        if ($shouldCache) {
+            ob_start();
+        }
+
         Response::render('posts/detail', [
             'post'      => $post,
             'comments'  => $comments,
             'pageTitle' => $post['title'] . ' - NeoBlog',
         ], 'layouts/main');
+
+        if ($shouldCache) {
+            $html = (string)ob_get_clean();
+            Cache::saveCache($cacheKey, $html);
+            echo $html;
+        }
+    }
+
+    /**
+     * Endpoint ringan untuk mengambil CSRF token secara dinamis (mendukung halaman static cache)
+     * GET /api/csrf-token
+     */
+    public function apiCsrfToken(): void {
+        Response::json([
+            'success' => true,
+            'token'   => CSRF::getToken(),
+        ]);
     }
 
     /**

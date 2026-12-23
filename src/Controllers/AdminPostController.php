@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../Utils/Auth.php';
 require_once __DIR__ . '/../Utils/CSRF.php';
 require_once __DIR__ . '/../Utils/Response.php';
+require_once __DIR__ . '/../Utils/Cache.php';
 require_once __DIR__ . '/../Utils/Sanitizer.php';
 require_once __DIR__ . '/../Models/Post.php';
 require_once __DIR__ . '/../Models/Category.php';
@@ -264,6 +265,7 @@ class AdminPostController {
 
         try {
             Post::updateStatus($postId, $status);
+            Cache::invalidatePost((string)($existing['slug'] ?? ''));
         } catch (Throwable $e) {
             $msg = 'Gagal mengubah status artikel: ' . $e->getMessage();
             if ($isJson) {

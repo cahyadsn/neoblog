@@ -3,6 +3,7 @@ require_once __DIR__ . '/../Utils/Auth.php';
 require_once __DIR__ . '/../Utils/Response.php';
 require_once __DIR__ . '/../Utils/CSRF.php';
 require_once __DIR__ . '/../Utils/Sanitizer.php';
+require_once __DIR__ . '/../Utils/Cache.php';
 require_once __DIR__ . '/../Models/Post.php';
 require_once __DIR__ . '/../Models/Comment.php';
 
@@ -52,5 +53,30 @@ class AdminController {
             'pendingComments' => $pendingComments,
             'flashError'      => $flashError,
         ], 'layouts/admin');
+    }
+
+    public function purgeCache(): void {
+        $currentUser = Auth::requireAdminOrEditor();
+        if (!$currentUser) {
+            return;
+        }
+
+        if (!CSRF::validateRequest()) {
+            Response::json(['success' => false, 'error' => 'Token CSRF tidak valid.'], 403);
+            return;
+        }
+
+        $deleted = Cache::flushAll();
+        if (Response::isJsonRequest()) {
+            Response::json([
+                'success' => true,
+                'deleted' => $deleted,
+                'message' => "Cache berhasil dibersihkan ({$deleted} berkas dihapus).",
+            ]);
+            return;
+        }
+
+        $_SESSION['flash_success'] = "Cache statis berhasil dibersihkan ({$deleted} berkas dihapus).";
+        Response::redirect('/admin');
     }
 }

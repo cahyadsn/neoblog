@@ -4,6 +4,7 @@ require_once __DIR__ . '/../Models/Post.php';
 require_once __DIR__ . '/../Utils/Sanitizer.php';
 require_once __DIR__ . '/../Utils/CSRF.php';
 require_once __DIR__ . '/../Utils/Response.php';
+require_once __DIR__ . '/../Utils/Cache.php';
 
 /**
  * CommentController untuk menerima dan memproses komentar via POST / AJAX
